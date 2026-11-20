@@ -1,0 +1,10 @@
+{
+  "prompt": "Warm optimistic acoustic music for a product launch, calm intro and uplifting finish",
+  "duration_s": 20.0,
+  "sections": [
+    {"start_s": 0.0, "mood": "calm intro"},
+    {"start_s": 10.0, "mood": "uplifting corporate finish"}
+  ],
+  "seed": 42,
+  "output": {"sample_rate": 48000, "target_lufs": -16, "formats": ["wav", "mp3"]}
+}
