@@ -1,0 +1,34 @@
+services:
+  api:
+    build: .
+    restart: on-failure
+    environment:
+      INCUBRIX_DATA_DIR: /app/data
+      STORAGE_BACKEND: s3
+      S3_ENDPOINT_URL: http://objects:8333
+      S3_BUCKET: incubrix-music
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-local-test-access}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-local-test-secret}
+      WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-2}
+      MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES:-104857600}
+      MAX_POSTS_PER_MINUTE: ${MAX_POSTS_PER_MINUTE:-60}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - jobs_data:/app/data
+    depends_on:
+      - objects
+  objects:
+    image: chrislusf/seaweedfs@sha256:4b42c212543a0acd4c0e675215ecdcaf62a186ef98def76c7e12701871222d15
+    environment:
+      AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY:-local-test-access}
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY:-local-test-secret}
+      S3_BUCKET: incubrix-music
+    ports:
+      - "127.0.0.1:8333:8333"
+    volumes:
+      - objects_data:/data
+
+volumes:
+  jobs_data:
+  objects_data:

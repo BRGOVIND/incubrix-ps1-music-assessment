@@ -3,4 +3,7 @@ __pycache__/
 .pytest_cache/
 .env
 outputs/
+data/
+submission/*.png
+submission/*.inspect.ndjson
 *.pyc

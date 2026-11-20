@@ -245,8 +245,12 @@ def generate_music(request: dict[str, Any], output_dir: str | Path) -> dict[str,
         raise ValueError("Only wav and mp3 output formats are supported")
     if re.search(r"\b(vocal|lyrics|sing|singer|rap)\b", prompt, re.I):
         warnings.append("Vocals requested; instrumental-only output was produced.")
-    if re.search(r"\b(in the style of|sound like|copy|same as)\b", prompt, re.I):
+    if re.search(r"\b(in the style of|sound like|copy|same as|like the song|song by|by the artist)\b", prompt, re.I):
         warnings.append("Reference to another work or artist was ignored; output is original.")
+    if re.search(r"\b(calm|peaceful|relaxed)\b", prompt, re.I) and re.search(r"\b(aggressive|intense|chaotic)\b", prompt, re.I):
+        warnings.append("Conflicting mood terms were interpreted using the selected dominant style.")
+    if any(sections[i + 1]["start_s"] - sections[i]["start_s"] < 1.5 for i in range(len(sections) - 1)):
+        warnings.append("Closely spaced sections may sound like a rapid transition.")
     if any(ord(ch) > 127 for ch in prompt):
         warnings.append("Non-English prompt detected; mood interpretation may be limited.")
     seed = request.get("seed")
@@ -257,10 +261,13 @@ def generate_music(request: dict[str, Any], output_dir: str | Path) -> dict[str,
     bpm = float(request.get("tempo_bpm") or style.bpm)
     if not 40 <= bpm <= 240:
         raise ValueError("tempo_bpm must be between 40 and 240")
-    if request.get("loopable"):
+    if request.get("loopable") or request.get("tempo_bpm") is None:
         bars = max(1, round(duration * bpm / 240))
         bpm = bars * 240 / duration
-        warnings.append("Tempo adjusted to put a full bar at the loop boundary.")
+        if request.get("loopable"):
+            warnings.append("Tempo adjusted to put a full bar at the loop boundary.")
+        else:
+            warnings.append("Tempo adjusted so the ending lands on a bar line.")
     beat_s = 60 / bpm
     length = round(duration * SAMPLE_RATE)
     stems = {name: np.zeros(length, dtype=np.float32) for name in STEM_NAMES}
@@ -280,6 +287,8 @@ def generate_music(request: dict[str, Any], output_dir: str | Path) -> dict[str,
     snapped_sections = []
     for section in sections:
         snapped = round(section["start_s"] / beat_s) * beat_s
+        if abs(snapped - section["start_s"]) > 0.5:
+            raise ValueError("A section cannot align to a beat within 0.5 seconds at this tempo")
         snapped_sections.append({"requested_start_s": section["start_s"], "start_s": round(snapped, 5), "mood": section["mood"]})
     if len({s["start_s"] for s in snapped_sections}) != len(snapped_sections):
         raise ValueError("Two sections are too close to place on separate beats")
@@ -362,8 +371,9 @@ def generate_music(request: dict[str, Any], output_dir: str | Path) -> dict[str,
         "mastering": mastering,
         "loopable": bool(request.get("loopable")),
         "providers": [{"name": "local symbolic composer", "version": "0.1.0", "cost_inr": 0}],
-        "rights": {"samples_used": False, "preexisting_music_used": False, "commercial_use": True, "ai_generated": True},
+        "rights": {"samples_used": False, "preexisting_music_used": False, "commercial_use": True, "ai_generated": True, "generation_method": "Original symbolic composition and code-generated waveforms; no neural music model"},
         "cost_estimate_inr": 0,
+        "cost_basis": "No paid API or media cost; local electricity and hardware depreciation were not measured.",
         "render_seconds": round(time.perf_counter() - started, 3),
         "warnings": warnings,
     }

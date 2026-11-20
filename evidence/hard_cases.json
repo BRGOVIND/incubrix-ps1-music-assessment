@@ -1,0 +1,75 @@
+[
+  {
+    "case": "01_short_5s",
+    "status": "succeeded",
+    "duration_s": 5,
+    "render_seconds": 0.688,
+    "warnings": [
+      "Tempo adjusted so the ending lands on a bar line."
+    ]
+  },
+  {
+    "case": "02_long_300s",
+    "status": "succeeded",
+    "duration_s": 300,
+    "render_seconds": 12.089,
+    "warnings": [
+      "Tempo adjusted so the ending lands on a bar line."
+    ]
+  },
+  {
+    "case": "03_contradictory",
+    "status": "succeeded",
+    "duration_s": 8,
+    "render_seconds": 0.655,
+    "warnings": [
+      "Conflicting mood terms were interpreted using the selected dominant style.",
+      "Tempo adjusted so the ending lands on a bar line."
+    ]
+  },
+  {
+    "case": "04_artist_vocals",
+    "status": "succeeded",
+    "duration_s": 8,
+    "render_seconds": 0.938,
+    "warnings": [
+      "Vocals requested; instrumental-only output was produced.",
+      "Reference to another work or artist was ignored; output is original.",
+      "Tempo adjusted so the ending lands on a bar line."
+    ]
+  },
+  {
+    "case": "05_close_sections",
+    "status": "failed",
+    "duration_s": 8,
+    "render_seconds": 0.0,
+    "error_type": "ValueError",
+    "error": "Two sections are too close to place on separate beats"
+  },
+  {
+    "case": "06_section_past_end",
+    "status": "failed",
+    "duration_s": 8,
+    "render_seconds": 0.0,
+    "error_type": "ValueError",
+    "error": "Every section start_s must be within the track"
+  },
+  {
+    "case": "07_non_english",
+    "status": "succeeded",
+    "duration_s": 8,
+    "render_seconds": 0.944,
+    "warnings": [
+      "Non-English prompt detected; mood interpretation may be limited.",
+      "Tempo adjusted so the ending lands on a bar line."
+    ]
+  },
+  {
+    "case": "08_bad_narration",
+    "status": "failed",
+    "duration_s": 8,
+    "render_seconds": 0.695,
+    "error_type": "ValueError",
+    "error": "Cannot decode narration_url"
+  }
+]

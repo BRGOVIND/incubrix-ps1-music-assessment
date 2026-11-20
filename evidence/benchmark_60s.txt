@@ -1,0 +1,4 @@
+cold_wall_s=4.166
+warm_wall_s=4.097
+Hardware: i7-13650HX, 24GB RAM, CPU renderer
+Conditions: separate Python process for each run, after prior Core-pack generation
