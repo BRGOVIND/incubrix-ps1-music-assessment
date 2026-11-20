@@ -12,6 +12,7 @@ import json
 import math
 import re
 import subprocess
+import tempfile
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -44,8 +45,12 @@ STYLES = (
     ("playful", ("playful", "fun", "quirky", "kids"), Style("playful", 118, False, "keys", "bell")),
     ("corporate", ("corporate", "business", "presentation", "uplifting"), Style("corporate", 112, False, "pad", "bell")),
     ("calm", ("calm", "peaceful", "ambient", "relax", "meditation"), Style("calm", 72, False, "pad", "bell")),
+    ("jazz", ("jazz", "swing", "lounge"), Style("jazz", 116, False, "keys", "bell", 0.15)),
+    ("rock", ("rock", "driving", "anthem"), Style("rock", 124, False, "pluck", "lead")),
+    ("synthwave", ("synthwave", "retro", "80s"), Style("synthwave", 108, True, "pad", "lead")),
 )
 DEFAULT_STYLE = Style("optimistic", 106, False, "keys", "bell")
+KEY_SEMITONES = {"C": 0, "C#": 1, "DB": 1, "D": 2, "D#": 3, "EB": 3, "E": 4, "F": 5, "F#": 6, "GB": 6, "G": 7, "G#": 8, "AB": 8, "A": 9, "A#": 10, "BB": 10, "B": 11}
 
 
 def _select_style(prompt: str) -> Style:
@@ -145,6 +150,14 @@ def _write_wav(path: Path, samples: np.ndarray) -> None:
         raise RuntimeError(result.stderr.decode(errors="replace"))
 
 
+def _read_wav(path: Path) -> np.ndarray:
+    command = ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-i", str(path), "-f", "f32le", "-ar", str(SAMPLE_RATE), "-ac", "1", "pipe:1"]
+    result = subprocess.run(command, capture_output=True)
+    if result.returncode:
+        raise RuntimeError(result.stderr.decode(errors="replace"))
+    return np.frombuffer(result.stdout, dtype="<f4").copy()
+
+
 def _loudness(samples: np.ndarray) -> tuple[float, float]:
     command = ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "info", "-f", "f32le", "-ar", str(SAMPLE_RATE), "-ac", "1", "-i", "pipe:0", "-af", "loudnorm=I=-16:TP=-1:LRA=11:print_format=json", "-f", "null", "-"]
     result = subprocess.run(command, input=np.asarray(samples, dtype="<f4").tobytes(), capture_output=True)
@@ -158,7 +171,7 @@ def _loudness(samples: np.ndarray) -> tuple[float, float]:
     return float(values["input_i"]), float(values["input_tp"])
 
 
-def _master(stems: dict[str, np.ndarray]) -> tuple[dict[str, np.ndarray], dict[str, float]]:
+def _master(stems: dict[str, np.ndarray], target_lufs: float) -> tuple[dict[str, np.ndarray], dict[str, float]]:
     raw_mix = sum(stems.values())
     peak = max(float(np.max(np.abs(raw_mix))), 1e-9)
     x = raw_mix / peak
@@ -166,7 +179,7 @@ def _master(stems: dict[str, np.ndarray]) -> tuple[dict[str, np.ndarray], dict[s
     for drive in (0.7, 1.0, 1.5, 2.5, 4.0, 6.0, 9.0):
         y = np.tanh(x * drive) / np.tanh(drive)
         measured_i, measured_tp = _loudness(y)
-        gain_db = -16.0 - measured_i
+        gain_db = target_lufs - measured_i
         if measured_tp + gain_db <= -1.05:
             best = (drive, gain_db, measured_i, measured_tp)
             break
@@ -221,6 +234,15 @@ def generate_music(request: dict[str, Any], output_dir: str | Path) -> dict[str,
     sections = _parse_sections({**request, "prompt": prompt}, duration)
     style = _select_style(prompt)
     warnings: list[str] = []
+    output_settings = request.get("output") or {}
+    if output_settings.get("sample_rate") not in (None, SAMPLE_RATE):
+        warnings.append("Requested sample rate was overridden to 48000 Hz to meet the assessment output contract.")
+    target_lufs = float(output_settings.get("target_lufs", -16))
+    if not -24 <= target_lufs <= -10:
+        raise ValueError("target_lufs must be between -24 and -10")
+    formats = set(output_settings.get("formats") or ["wav", "mp3"])
+    if not formats <= {"wav", "mp3"}:
+        raise ValueError("Only wav and mp3 output formats are supported")
     if re.search(r"\b(vocal|lyrics|sing|singer|rap)\b", prompt, re.I):
         warnings.append("Vocals requested; instrumental-only output was produced.")
     if re.search(r"\b(in the style of|sound like|copy|same as)\b", prompt, re.I):
@@ -242,8 +264,25 @@ def generate_music(request: dict[str, Any], output_dir: str | Path) -> dict[str,
     beat_s = 60 / bpm
     length = round(duration * SAMPLE_RATE)
     stems = {name: np.zeros(length, dtype=np.float32) for name in STEM_NAMES}
-    roots = (48, 45, 41, 43) if style.minor else (48, 43, 45, 41)
-    scale = MINOR if style.minor else MAJOR
+    requested_key = request.get("key")
+    if requested_key:
+        key_match = re.fullmatch(r"\s*([A-Ga-g](?:#|b)?)(?:\s+(major|minor))?\s*", str(requested_key), re.I)
+        if not key_match:
+            raise ValueError("key must be a note name, optionally followed by major or minor")
+        key_name = key_match.group(1).upper()
+        minor = (key_match.group(2) or ("minor" if style.minor else "major")).lower() == "minor"
+    else:
+        key_name = {"cinematic": "A", "lofi": "F", "acoustic": "G", "electronic": "D", "tense": "E", "playful": "G", "corporate": "D", "calm": "F", "jazz": "B", "rock": "A", "synthwave": "A"}.get(style.name, "C")
+        minor = style.minor
+    tonic = 48 + KEY_SEMITONES[key_name]
+    scale = MINOR if minor else MAJOR
+    roots = tuple(tonic + degree for degree in ((0, 8, 3, 10) if minor else (0, 7, 9, 5)))
+    snapped_sections = []
+    for section in sections:
+        snapped = round(section["start_s"] / beat_s) * beat_s
+        snapped_sections.append({"requested_start_s": section["start_s"], "start_s": round(snapped, 5), "mood": section["mood"]})
+    if len({s["start_s"] for s in snapped_sections}) != len(snapped_sections):
+        raise ValueError("Two sections are too close to place on separate beats")
     beat_count = math.ceil(duration / beat_s)
     for beat in range(beat_count):
         t = beat * beat_s
@@ -251,18 +290,22 @@ def generate_music(request: dict[str, Any], output_dir: str | Path) -> dict[str,
             break
         bar, beat_in_bar = divmod(beat, 4)
         root = roots[bar % len(roots)]
-        section_style = _style_at(sections, t)
+        section_style = _style_at(snapped_sections, t + 1e-5)
         energy = 0.60 if section_style.name == "calm" else 0.78 if section_style.name in ("lofi", "acoustic") else 1.0
-        if beat_in_bar in (0, 2):
+        if beat_in_bar in (0, 2) and section_style.name != "calm":
             _place(stems["drums"], _drum("kick", rng) * energy * 0.33, t)
-        if beat_in_bar in (1, 3):
+        if beat_in_bar in (1, 3) and section_style.name not in ("calm", "acoustic"):
             _place(stems["drums"], _drum("snare", rng) * energy * 0.27, t)
-        for subdivision in (0, 0.5):
+        for subdivision in (() if section_style.name == "calm" else (0, 0.5)):
             _place(stems["drums"], _drum("hat", rng) * energy * 0.45, t + subdivision * beat_s)
         bass_note = root - 12 if beat_in_bar in (0, 1) else root - 5
+        if beat_in_bar == 3 and rng.random() < 0.35:
+            bass_note += 5
         _place(stems["bass"], _note(bass_note, min(beat_s * 0.85, duration - t), "bass", 0.16 * energy), t)
         if beat_in_bar == 0:
             chord = (root, root + scale[2], root + scale[4])
+            if rng.random() < 0.30:
+                chord = (chord[0], chord[1], chord[2] - 12)
             for pitch in chord:
                 _place(stems["harmony"], _note(pitch + 12, min(beat_s * 3.8, duration - t), section_style.harmony_patch, 0.075 * energy), t)
         if beat_in_bar in (0, 2, 3) and section_style.name != "calm":
@@ -273,15 +316,14 @@ def generate_music(request: dict[str, Any], output_dir: str | Path) -> dict[str,
     if request.get("loopable"):
         overlap = min(round(SAMPLE_RATE * 0.16), length // 8)
         for audio in stems.values():
-            start = audio[:overlap].copy()
-            fade = np.linspace(0, 1, overlap, dtype=np.float32)
-            audio[-overlap:] = audio[-overlap:] * (1 - fade) + start * fade
+            correction = float(audio[0] - audio[-1])
+            audio[-overlap:] += np.linspace(0, correction, overlap, dtype=np.float32)
     else:
         fade_length = min(round(SAMPLE_RATE * 0.7), length // 8)
         fade = np.linspace(1, 0, fade_length, dtype=np.float32)
         for audio in stems.values():
             audio[-fade_length:] *= fade
-    stems, mastering = _master(stems)
+    stems, mastering = _master(stems, target_lufs)
     output = Path(output_dir)
     output.mkdir(parents=True, exist_ok=True)
     for name, audio in stems.items():
@@ -290,11 +332,13 @@ def generate_music(request: dict[str, Any], output_dir: str | Path) -> dict[str,
         _write_wav(path, audio)
     mix = sum(stems.values())
     _write_wav(output / "mix.wav", mix)
-    subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-i", str(output / "mix.wav"), "-codec:a", "libmp3lame", "-qscale:a", "2", str(output / "mix.mp3")], check=True)
+    if "mp3" in formats:
+        subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-i", str(output / "mix.wav"), "-codec:a", "libmp3lame", "-qscale:a", "2", str(output / "mix.mp3")], check=True)
     ducking = None
     if request.get("narration_url"):
         narration = _load_narration(str(request["narration_url"]), duration)
         curve, points = _duck_curve(narration)
+        (output / "duck_curve.f32").write_bytes(curve.astype("<f4").tobytes())
         _write_wav(output / "mix_ducked.wav", mix * curve)
         ducking = {"attenuation_db": 11, "curve": points}
     manifest = {
@@ -304,15 +348,16 @@ def generate_music(request: dict[str, Any], output_dir: str | Path) -> dict[str,
         "seed": seed,
         "duration_s": duration,
         "sample_rate": SAMPLE_RATE,
+        "target_lufs": target_lufs,
         "channels": 1,
         "tempo_bpm": round(bpm, 5),
-        "key": "C minor" if style.minor else "C major",
-        "sections": sections,
+        "key": f"{key_name} {'minor' if minor else 'major'}",
+        "sections": snapped_sections,
         "beat_times_s": [round(i * beat_s, 4) for i in range(beat_count) if i * beat_s < duration],
         "bar_times_s": [round(i * 4 * beat_s, 4) for i in range(math.ceil(beat_count / 4)) if i * 4 * beat_s < duration],
         "stems": [{"name": name, "file": f"stems/{name}.wav", "gain": 1.0, "production": "Original note events and sample-free synthesis"} for name in STEM_NAMES],
         "mix": "mix.wav",
-        "mix_mp3": "mix.mp3",
+        "mix_mp3": "mix.mp3" if "mp3" in formats else None,
         "ducking": ducking,
         "mastering": mastering,
         "loopable": bool(request.get("loopable")),
@@ -323,4 +368,56 @@ def generate_music(request: dict[str, Any], output_dir: str | Path) -> dict[str,
         "warnings": warnings,
     }
     (output / "music_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    return manifest
+
+
+def regenerate_stem(output_dir: str | Path, stem_name: str, variant_seed: int) -> dict[str, Any]:
+    """Replace one instrument while retaining every other stem byte-for-byte."""
+    output = Path(output_dir)
+    if stem_name not in STEM_NAMES:
+        raise ValueError(f"stem_name must be one of {STEM_NAMES}")
+    manifest_path = output / "music_manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    source = {
+        "prompt": manifest["prompt"],
+        "duration_s": manifest["duration_s"],
+        "tempo_bpm": manifest["tempo_bpm"],
+        "key": manifest["key"],
+        "seed": int(variant_seed),
+        "sections": [{"start_s": s["requested_start_s"], "mood": s["mood"]} for s in manifest["sections"]],
+        "loopable": manifest["loopable"],
+        "output": {"sample_rate": SAMPLE_RATE, "target_lufs": manifest.get("target_lufs", -16), "formats": ["wav"]},
+    }
+    with tempfile.TemporaryDirectory(prefix="incubrix-stem-") as tmp:
+        generate_music(source, tmp)
+        replacement = _read_wav(Path(tmp) / "stems" / f"{stem_name}.wav")
+    old = _read_wav(output / "stems" / f"{stem_name}.wav")
+    if len(replacement) != len(old):
+        raise RuntimeError("Replacement stem duration changed")
+    old_rms = float(np.sqrt(np.mean(old * old)))
+    new_rms = float(np.sqrt(np.mean(replacement * replacement)))
+    if new_rms > 1e-9:
+        replacement *= old_rms / new_rms
+    others = sum(_read_wav(output / "stems" / f"{name}.wav") for name in STEM_NAMES if name != stem_name)
+    for _ in range(5):
+        mix = others + replacement
+        measured_i, measured_tp = _loudness(mix)
+        if measured_tp <= -1.05:
+            break
+        replacement *= 10 ** ((-1.15 - measured_tp) / 20)
+    _write_wav(output / "stems" / f"{stem_name}.wav", replacement)
+    mix = others + _read_wav(output / "stems" / f"{stem_name}.wav")
+    _write_wav(output / "mix.wav", mix)
+    if manifest.get("mix_mp3"):
+        subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-i", str(output / "mix.wav"), "-codec:a", "libmp3lame", "-qscale:a", "2", str(output / "mix.mp3")], check=True)
+    curve_file = output / "duck_curve.f32"
+    if curve_file.exists():
+        curve = np.frombuffer(curve_file.read_bytes(), dtype="<f4")
+        if len(curve) == len(mix):
+            _write_wav(output / "mix_ducked.wav", mix * curve)
+    measured_i, measured_tp = _loudness(mix)
+    manifest["mastering"]["integrated_lufs"] = measured_i
+    manifest["mastering"]["true_peak_dbtp"] = measured_tp
+    manifest.setdefault("stem_revisions", []).append({"stem": stem_name, "seed": int(variant_seed), "other_stems_unchanged": True})
+    manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     return manifest
