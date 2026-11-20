@@ -6,4 +6,5 @@ outputs/
 data/
 submission/*.png
 submission/*.inspect.ndjson
+submission/*.tar.gz
 *.pyc

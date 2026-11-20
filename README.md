@@ -20,6 +20,8 @@ The planner chooses tempo, scale, instrumentation, and note patterns from the pr
 4. Run unit, integration and a real S3 end-to-end test with `docker compose exec -T -e E2E_URL=http://127.0.0.1:8000 api python -m pytest -q`.
 5. Run the batch client with `python scripts/batch_runner.py examples/request_optimistic.json outputs/batch --base-url http://localhost:8000`.
 
+The local browser demonstration can be started with `python demo_server.py` and opened at `http://127.0.0.1:8766/`. Its buttons call the actual API and Compose test command. The unedited 23-second capture is `submission/ps1_technical_demo.mp4`.
+
 The Compose storage service is SeaweedFS, an S3-compatible Apache-licensed object store. Its credentials are clearly dummy values for local testing. Set `S3_ACCESS_KEY` and `S3_SECRET_KEY` privately before exposing any service beyond the computer. All configurable values are listed in `.env.example` and `compose.yaml`.
 
 ## API
@@ -61,3 +63,5 @@ The batch command writes every request, response, final file and failure in its 
 - A permanent zero-cost live deployment is not yet established. The Docker Compose environment is the reference run.
 
 See `REPORT.md` for measured results and trade-offs, `SOURCES.md` for licensing, and `AI_USE.md` for development assistance disclosure.
+
+The full audio test pack is in the private repository's [evidence release](https://github.com/BRGOVIND/incubrix-ps1-music-assessment/releases/tag/evidence-v1): `core_pack.tar.gz` (ten prompts) and `hard_cases.tar.gz` (eight cases, including expected failures). Each case has its input and manifest/result. The release requires repository reviewer access.
