@@ -1,0 +1,99 @@
+{
+  "engine": "IncuBrix candidate original symbolic composer v0.1.0",
+  "prompt": "Cinematic orchestral suspense with a hopeful final lift",
+  "style": "cinematic",
+  "seed": 1001,
+  "duration_s": 10.0,
+  "sample_rate": 48000,
+  "target_lufs": -16.0,
+  "channels": 1,
+  "tempo_bpm": 96.0,
+  "key": "A minor",
+  "sections": [
+    {
+      "requested_start_s": 0.0,
+      "start_s": 0.0,
+      "mood": "Cinematic orchestral suspense with a hopeful final lift"
+    }
+  ],
+  "beat_times_s": [
+    0.0,
+    0.625,
+    1.25,
+    1.875,
+    2.5,
+    3.125,
+    3.75,
+    4.375,
+    5.0,
+    5.625,
+    6.25,
+    6.875,
+    7.5,
+    8.125,
+    8.75,
+    9.375
+  ],
+  "bar_times_s": [
+    0.0,
+    2.5,
+    5.0,
+    7.5
+  ],
+  "stems": [
+    {
+      "name": "drums",
+      "file": "stems/drums.wav",
+      "gain": 1.0,
+      "production": "Original note events and sample-free synthesis"
+    },
+    {
+      "name": "bass",
+      "file": "stems/bass.wav",
+      "gain": 1.0,
+      "production": "Original note events and sample-free synthesis"
+    },
+    {
+      "name": "harmony",
+      "file": "stems/harmony.wav",
+      "gain": 1.0,
+      "production": "Original note events and sample-free synthesis"
+    },
+    {
+      "name": "melody",
+      "file": "stems/melody.wav",
+      "gain": 1.0,
+      "production": "Original note events and sample-free synthesis"
+    }
+  ],
+  "mix": "mix.wav",
+  "mix_mp3": "mix.mp3",
+  "ducking": null,
+  "mastering": {
+    "integrated_lufs": -15.99,
+    "true_peak_dbtp": -1.71,
+    "mastering_drive": 0.7,
+    "gain_db": -2.24
+  },
+  "loopable": false,
+  "providers": [
+    {
+      "name": "local symbolic composer",
+      "version": "0.1.0",
+      "cost_inr": 0
+    }
+  ],
+  "rights": {
+    "samples_used": false,
+    "preexisting_music_used": false,
+    "commercial_use": true,
+    "ai_generated": true,
+    "generation_method": "Original symbolic composition and code-generated waveforms; no neural music model"
+  },
+  "cost_estimate_inr": 0,
+  "cost_basis": "No paid API or media cost; local electricity and hardware depreciation were not measured.",
+  "render_seconds": 0.763,
+  "warnings": [
+    "Tempo adjusted so the ending lands on a bar line."
+  ]
+}

@@ -1,0 +1,151 @@
+﻿asset_id,platform,format,content_pillar,hook,caption,cta,utm_link,final_file_url,source_file_url,source_input,tools_used,rights_checked,ai_label_needed,scheduled_date,test_published_url,impressions_or_views,engagement_rate,clicks,status,notes,duplicate_check,completeness_check
+G01V,YouTube Shorts,Short video,Audience questions,Start with one viewer question,"Start with one viewer question. Write the single question your next recording will answer before opening the camera. A narrow question gives each short clip a clear promise. Which part would you try first?
+
+Explore IncuBrix's creator studio: https://incubrix.com/?utm_source=youtube&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G01V
+
+#CreatorWorkflow #ContentCreation #ContentRepurposing",Explore IncuBrix's creator studio,https://incubrix.com/?utm_source=youtube&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G01V,content/G01V.mp4,sources/G01V.json,input/creator_workflow.md,"Python, Pillow, FFmpeg; Codex-assisted source writing",Yes,No,2026-11-30T15:00:00Z,,,,,Ready,3-second hold rate and profile visits; 12s; 9:16; original code-drawn visual; no voice/music; no unverified product claim.,UNIQUE,COMPLETE
+G01G,Instagram,Graphic,Audience questions,Start with one viewer question,"Start with one viewer question. Write the single question your next recording will answer before opening the camera. Save this step for your next recording.
+
+See the link in our profile: https://incubrix.com/?utm_source=instagram&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G01G
+
+#CreatorWorkflow #ContentCreation #ContentRepurposing",See the link in our profile,https://incubrix.com/?utm_source=instagram&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G01G,content/G01G.png,sources/G01G.json,input/creator_workflow.md,"Python, Pillow, FFmpeg; Codex-assisted source writing",Yes,No,2026-12-01T15:00:00Z,,,,,Ready,saves and profile visits; 0s; 4:5; original code-drawn visual; no voice/music; no unverified product claim. Set Instagram bio to this UTM for the slot.,UNIQUE,COMPLETE
+G01T,LinkedIn,Text post,Audience questions,Start with one viewer question,"Start with one viewer question  Write the single question your next recording will answer before opening the camera.  A narrow question gives each short clip a clear promise.  What would you change in your own workflow?
+
+Explore IncuBrix's creator studio: https://incubrix.com/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G01T
+
+#CreatorWorkflow #ContentCreation #ContentRepurposing",Explore IncuBrix's creator studio,https://incubrix.com/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G01T,content/G01T.txt,sources/G01T.md,input/creator_workflow.md,"Python, Pillow, FFmpeg; Codex-assisted source writing",Yes,No,2026-12-02T15:00:00Z,,,,,Ready,qualified comments and link clicks; 0s; text; original code-drawn visual; no voice/music; no unverified product claim.,UNIQUE,COMPLETE
+G02V,Instagram,Short video,Audience questions,Record a clean opening answer,"Record a clean opening answer. Give a direct answer in the first twenty seconds of the long recording. This creates a self-contained opening clip and gives viewers context before you ask for their time. Which part would you try first?
+
+See the link in our profile: https://incubrix.com/?utm_source=instagram&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G02V
+
+#CreatorWorkflow #ContentCreation #ContentRepurposing",See the link in our profile,https://incubrix.com/?utm_source=instagram&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G02V,content/G02V.mp4,sources/G02V.json,input/creator_workflow.md,"Python, Pillow, FFmpeg; Codex-assisted source writing",Yes,No,2026-12-03T15:00:00Z,,,,,Ready,3-second hold rate and profile visits; 12s; 9:16; original code-drawn visual; no voice/music; no unverified product claim. Set Instagram bio to this UTM for the slot.,UNIQUE,COMPLETE
+G02G,LinkedIn,Graphic,Audience questions,Record a clean opening answer,"Record a clean opening answer. Give a direct answer in the first twenty seconds of the long recording. Save this step for your next recording.
+
+Explore IncuBrix's creator studio: https://incubrix.com/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G02G
+
+#CreatorWorkflow #ContentCreation #ContentRepurposing",Explore IncuBrix's creator studio,https://incubrix.com/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G02G,content/G02G.png,sources/G02G.json,input/creator_workflow.md,"Python, Pillow, FFmpeg; Codex-assisted source writing",Yes,No,2026-12-04T15:00:00Z,,,,,Ready,qualified comments and link clicks; 0s; 1:1; original code-drawn visual; no voice/music; no unverified product claim.,UNIQUE,COMPLETE
+G02T,LinkedIn,Text post,Audience questions,Record a clean opening answer,"Record a clean opening answer  Give a direct answer in the first twenty seconds of the long recording.  This creates a self-contained opening clip and gives viewers context before you ask for their time.  What would you change in your own workflow?
+
+Explore IncuBrix's creator studio: https://incubrix.com/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G02T
+
+#CreatorWorkflow #ContentCreation #ContentRepurposing",Explore IncuBrix's creator studio,https://incubrix.com/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G02T,content/G02T.txt,sources/G02T.md,input/creator_workflow.md,"Python, Pillow, FFmpeg; Codex-assisted source writing",Yes,No,2026-12-05T15:00:00Z,,,,,Ready,qualified comments and link clicks; 0s; text; original code-drawn visual; no voice/music; no unverified product claim.,UNIQUE,COMPLETE
+G03V,YouTube Shorts,Short video,Editing and captions,Mark three moments while recording,"Mark three moments while recording. When you say something surprising, give a concrete example, or answer a common objection, mark the time. These marks make the first edit faster and prevent the most useful moment from being buried in a sixty-minute recording. Which part would you try first?
+
+Explore IncuBrix's creator studio: https://incubrix.com/?utm_source=youtube&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G03V
+
+#CreatorWorkflow #ContentCreation #ContentRepurposing",Explore IncuBrix's creator studio,https://incubrix.com/?utm_source=youtube&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G03V,content/G03V.mp4,sources/G03V.json,input/creator_workflow.md,"Python, Pillow, FFmpeg; Codex-assisted source writing",Yes,No,2026-12-06T15:00:00Z,,,,,Ready,3-second hold rate and profile visits; 12s; 9:16; original code-drawn visual; no voice/music; no unverified product claim.,UNIQUE,COMPLETE
+G03G,Instagram,Graphic,Editing and captions,Mark three moments while recording,"Mark three moments while recording. When you say something surprising, give a concrete example, or answer a common objection, mark the time. Save this step for your next recording.
+
+See the link in our profile: https://incubrix.com/?utm_source=instagram&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G03G
+
+#CreatorWorkflow #ContentCreation #ContentRepurposing",See the link in our profile,https://incubrix.com/?utm_source=instagram&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G03G,content/G03G.png,sources/G03G.json,input/creator_workflow.md,"Python, Pillow, FFmpeg; Codex-assisted source writing",Yes,No,2026-12-07T15:00:00Z,,,,,Ready,saves and profile visits; 0s; 4:5; original code-drawn visual; no voice/music; no unverified product claim. Set Instagram bio to this UTM for the slot.,UNIQUE,COMPLETE
+G03T,LinkedIn,Text post,Editing and captions,Mark three moments while recording,"Mark three moments while recording  When you say something surprising, give a concrete example, or answer a common objection, mark the time.  These marks make the first edit faster and prevent the most useful moment from being buried in a sixty-minute recording.  What would you change in your own workflow?
+
+Explore IncuBrix's creator studio: https://incubrix.com/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G03T
+
+#CreatorWorkflow #ContentCreation #ContentRepurposing",Explore IncuBrix's creator studio,https://incubrix.com/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G03T,content/G03T.txt,sources/G03T.md,input/creator_workflow.md,"Python, Pillow, FFmpeg; Codex-assisted source writing",Yes,No,2026-12-08T15:00:00Z,,,,,Ready,qualified comments and link clicks; 0s; text; original code-drawn visual; no voice/music; no unverified product claim.,UNIQUE,COMPLETE
+G04V,Instagram,Short video,Editing and captions,Cut around one idea,"Cut around one idea. One short clip should teach one idea. The goal is a complete thought, not merely the shortest cut. Which part would you try first?
+
+See the link in our profile: https://incubrix.com/?utm_source=instagram&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G04V
+
+#CreatorWorkflow #ContentCreation #ContentRepurposing",See the link in our profile,https://incubrix.com/?utm_source=instagram&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G04V,content/G04V.mp4,sources/G04V.json,input/creator_workflow.md,"Python, Pillow, FFmpeg; Codex-assisted source writing",Yes,No,2026-12-09T15:00:00Z,,,,,Ready,3-second hold rate and profile visits; 12s; 9:16; original code-drawn visual; no voice/music; no unverified product claim. Set Instagram bio to this UTM for the slot.,UNIQUE,COMPLETE
+G04G,LinkedIn,Graphic,Editing and captions,Cut around one idea,"Cut around one idea. One short clip should teach one idea. Save this step for your next recording.
+
+Explore IncuBrix's creator studio: https://incubrix.com/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G04G
+
+#CreatorWorkflow #ContentCreation #ContentRepurposing",Explore IncuBrix's creator studio,https://incubrix.com/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G04G,content/G04G.png,sources/G04G.json,input/creator_workflow.md,"Python, Pillow, FFmpeg; Codex-assisted source writing",Yes,No,2026-12-10T15:00:00Z,,,,,Ready,qualified comments and link clicks; 0s; 1:1; original code-drawn visual; no voice/music; no unverified product claim.,UNIQUE,COMPLETE
+G04T,LinkedIn,Text post,Editing and captions,Cut around one idea,"Cut around one idea  One short clip should teach one idea.  The goal is a complete thought, not merely the shortest cut.  What would you change in your own workflow?
+
+Explore IncuBrix's creator studio: https://incubrix.com/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G04T
+
+#CreatorWorkflow #ContentCreation #ContentRepurposing",Explore IncuBrix's creator studio,https://incubrix.com/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G04T,content/G04T.txt,sources/G04T.md,input/creator_workflow.md,"Python, Pillow, FFmpeg; Codex-assisted source writing",Yes,No,2026-12-11T15:00:00Z,,,,,Ready,qualified comments and link clicks; 0s; text; original code-drawn visual; no voice/music; no unverified product claim.,UNIQUE,COMPLETE
+G05V,YouTube Shorts,Short video,Editing and captions,Write the silent-scroll version,"Write the silent-scroll version. Many people meet a video with sound off. Put the core promise in readable on-screen text and check that captions do not cover a face or platform controls. Which part would you try first?
+
+Explore IncuBrix's creator studio: https://incubrix.com/?utm_source=youtube&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G05V
+
+#CreatorWorkflow #ContentCreation #ContentRepurposing",Explore IncuBrix's creator studio,https://incubrix.com/?utm_source=youtube&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G05V,content/G05V.mp4,sources/G05V.json,input/creator_workflow.md,"Python, Pillow, FFmpeg; Codex-assisted source writing",Yes,No,2026-12-12T15:00:00Z,,,,,Ready,3-second hold rate and profile visits; 12s; 9:16; original code-drawn visual; no voice/music; no unverified product claim.,UNIQUE,COMPLETE
+G05G,Instagram,Graphic,Editing and captions,Write the silent-scroll version,"Write the silent-scroll version. Many people meet a video with sound off. Save this step for your next recording.
+
+See the link in our profile: https://incubrix.com/?utm_source=instagram&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G05G
+
+#CreatorWorkflow #ContentCreation #ContentRepurposing",See the link in our profile,https://incubrix.com/?utm_source=instagram&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G05G,content/G05G.png,sources/G05G.json,input/creator_workflow.md,"Python, Pillow, FFmpeg; Codex-assisted source writing",Yes,No,2026-12-13T15:00:00Z,,,,,Ready,saves and profile visits; 0s; 4:5; original code-drawn visual; no voice/music; no unverified product claim. Set Instagram bio to this UTM for the slot.,UNIQUE,COMPLETE
+G05T,LinkedIn,Text post,Editing and captions,Write the silent-scroll version,"Write the silent-scroll version  Many people meet a video with sound off.  Put the core promise in readable on-screen text and check that captions do not cover a face or platform controls.  What would you change in your own workflow?
+
+Explore IncuBrix's creator studio: https://incubrix.com/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G05T
+
+#CreatorWorkflow #ContentCreation #ContentRepurposing",Explore IncuBrix's creator studio,https://incubrix.com/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G05T,content/G05T.txt,sources/G05T.md,input/creator_workflow.md,"Python, Pillow, FFmpeg; Codex-assisted source writing",Yes,No,2026-12-14T15:00:00Z,,,,,Ready,qualified comments and link clicks; 0s; text; original code-drawn visual; no voice/music; no unverified product claim.,UNIQUE,COMPLETE
+G06V,Instagram,Short video,Repurposing,Turn one clip into a text post,"Turn one clip into a text post. Write those as a three-part text post instead of pasting a transcript. The text post should make sense without the video. Which part would you try first?
+
+See the link in our profile: https://incubrix.com/?utm_source=instagram&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G06V
+
+#CreatorWorkflow #ContentCreation #ContentRepurposing",See the link in our profile,https://incubrix.com/?utm_source=instagram&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G06V,content/G06V.mp4,sources/G06V.json,input/creator_workflow.md,"Python, Pillow, FFmpeg; Codex-assisted source writing",Yes,No,2026-12-15T15:00:00Z,,,,,Ready,3-second hold rate and profile visits; 12s; 9:16; original code-drawn visual; no voice/music; no unverified product claim. Set Instagram bio to this UTM for the slot.,UNIQUE,COMPLETE
+G06G,LinkedIn,Graphic,Repurposing,Turn one clip into a text post,"Turn one clip into a text post. Write those as a three-part text post instead of pasting a transcript. Save this step for your next recording.
+
+Explore IncuBrix's creator studio: https://incubrix.com/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G06G
+
+#CreatorWorkflow #ContentCreation #ContentRepurposing",Explore IncuBrix's creator studio,https://incubrix.com/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G06G,content/G06G.png,sources/G06G.json,input/creator_workflow.md,"Python, Pillow, FFmpeg; Codex-assisted source writing",Yes,No,2026-12-16T15:00:00Z,,,,,Ready,qualified comments and link clicks; 0s; 1:1; original code-drawn visual; no voice/music; no unverified product claim.,UNIQUE,COMPLETE
+G06T,LinkedIn,Text post,Repurposing,Turn one clip into a text post,"Turn one clip into a text post  Write those as a three-part text post instead of pasting a transcript.  The text post should make sense without the video.  What would you change in your own workflow?
+
+Explore IncuBrix's creator studio: https://incubrix.com/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G06T
+
+#CreatorWorkflow #ContentCreation #ContentRepurposing",Explore IncuBrix's creator studio,https://incubrix.com/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G06T,content/G06T.txt,sources/G06T.md,input/creator_workflow.md,"Python, Pillow, FFmpeg; Codex-assisted source writing",Yes,No,2026-12-17T15:00:00Z,,,,,Ready,qualified comments and link clicks; 0s; text; original code-drawn visual; no voice/music; no unverified product claim.,UNIQUE,COMPLETE
+G07V,YouTube Shorts,Short video,Repurposing,Make a saveable checklist,"Make a saveable checklist. Translate a process into a small checklist: choose a question, record an answer, mark a moment, cut one idea, and review the captions. A checklist works when someone can use it tomorrow. Which part would you try first?
+
+Explore IncuBrix's creator studio: https://incubrix.com/?utm_source=youtube&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G07V
+
+#CreatorWorkflow #ContentCreation #ContentRepurposing",Explore IncuBrix's creator studio,https://incubrix.com/?utm_source=youtube&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G07V,content/G07V.mp4,sources/G07V.json,input/creator_workflow.md,"Python, Pillow, FFmpeg; Codex-assisted source writing",Yes,No,2026-12-18T15:00:00Z,,,,,Ready,3-second hold rate and profile visits; 12s; 9:16; original code-drawn visual; no voice/music; no unverified product claim.,UNIQUE,COMPLETE
+G07G,Instagram,Graphic,Repurposing,Make a saveable checklist,"Make a saveable checklist. Translate a process into a small checklist: choose a question, record an answer, mark a moment, cut one idea, and review the captions. Save this step for your next recording.
+
+See the link in our profile: https://incubrix.com/?utm_source=instagram&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G07G
+
+#CreatorWorkflow #ContentCreation #ContentRepurposing",See the link in our profile,https://incubrix.com/?utm_source=instagram&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G07G,content/G07G.png,sources/G07G.json,input/creator_workflow.md,"Python, Pillow, FFmpeg; Codex-assisted source writing",Yes,No,2026-12-19T15:00:00Z,,,,,Ready,saves and profile visits; 0s; 4:5; original code-drawn visual; no voice/music; no unverified product claim. Set Instagram bio to this UTM for the slot.,UNIQUE,COMPLETE
+G07T,LinkedIn,Text post,Repurposing,Make a saveable checklist,"Make a saveable checklist  Translate a process into a small checklist: choose a question, record an answer, mark a moment, cut one idea, and review the captions.  A checklist works when someone can use it tomorrow.  What would you change in your own workflow?
+
+Explore IncuBrix's creator studio: https://incubrix.com/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G07T
+
+#CreatorWorkflow #ContentCreation #ContentRepurposing",Explore IncuBrix's creator studio,https://incubrix.com/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G07T,content/G07T.txt,sources/G07T.md,input/creator_workflow.md,"Python, Pillow, FFmpeg; Codex-assisted source writing",Yes,No,2026-12-20T15:00:00Z,,,,,Ready,qualified comments and link clicks; 0s; text; original code-drawn visual; no voice/music; no unverified product claim.,UNIQUE,COMPLETE
+G08V,Instagram,Short video,Platform distribution,Match the native format,"Match the native format. A vertical short needs a strong first two seconds; a LinkedIn text post needs a clear first line; a graphic needs a readable title. Keep the underlying idea, but rewrite the entry point for the platform. Which part would you try first?
+
+See the link in our profile: https://incubrix.com/?utm_source=instagram&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G08V
+
+#CreatorWorkflow #ContentCreation #ContentRepurposing",See the link in our profile,https://incubrix.com/?utm_source=instagram&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G08V,content/G08V.mp4,sources/G08V.json,input/creator_workflow.md,"Python, Pillow, FFmpeg; Codex-assisted source writing",Yes,No,2026-12-21T15:00:00Z,,,,,Ready,3-second hold rate and profile visits; 12s; 9:16; original code-drawn visual; no voice/music; no unverified product claim. Set Instagram bio to this UTM for the slot.,UNIQUE,COMPLETE
+G08G,LinkedIn,Graphic,Platform distribution,Match the native format,"Match the native format. A vertical short needs a strong first two seconds; a LinkedIn text post needs a clear first line; a graphic needs a readable title. Save this step for your next recording.
+
+Explore IncuBrix's creator studio: https://incubrix.com/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G08G
+
+#CreatorWorkflow #ContentCreation #ContentRepurposing",Explore IncuBrix's creator studio,https://incubrix.com/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G08G,content/G08G.png,sources/G08G.json,input/creator_workflow.md,"Python, Pillow, FFmpeg; Codex-assisted source writing",Yes,No,2026-12-22T15:00:00Z,,,,,Ready,qualified comments and link clicks; 0s; 1:1; original code-drawn visual; no voice/music; no unverified product claim.,UNIQUE,COMPLETE
+G08T,LinkedIn,Text post,Platform distribution,Match the native format,"Match the native format  A vertical short needs a strong first two seconds; a LinkedIn text post needs a clear first line; a graphic needs a readable title.  Keep the underlying idea, but rewrite the entry point for the platform.  What would you change in your own workflow?
+
+Explore IncuBrix's creator studio: https://incubrix.com/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G08T
+
+#CreatorWorkflow #ContentCreation #ContentRepurposing",Explore IncuBrix's creator studio,https://incubrix.com/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G08T,content/G08T.txt,sources/G08T.md,input/creator_workflow.md,"Python, Pillow, FFmpeg; Codex-assisted source writing",Yes,No,2026-12-23T15:00:00Z,,,,,Ready,qualified comments and link clicks; 0s; text; original code-drawn visual; no voice/music; no unverified product claim.,UNIQUE,COMPLETE
+G09V,YouTube Shorts,Short video,Measurement and iteration,Track one learning per asset,"Track one learning per asset. Give every post one learning goal. For a short, inspect early retention; for a checklist, inspect saves; for a text post, inspect qualified comments or link clicks. Which part would you try first?
+
+Explore IncuBrix's creator studio: https://incubrix.com/?utm_source=youtube&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G09V
+
+#CreatorWorkflow #ContentCreation #ContentRepurposing",Explore IncuBrix's creator studio,https://incubrix.com/?utm_source=youtube&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G09V,content/G09V.mp4,sources/G09V.json,input/creator_workflow.md,"Python, Pillow, FFmpeg; Codex-assisted source writing",Yes,No,2026-12-24T15:00:00Z,,,,,Ready,3-second hold rate and profile visits; 12s; 9:16; original code-drawn visual; no voice/music; no unverified product claim.,UNIQUE,COMPLETE
+G09G,Instagram,Graphic,Measurement and iteration,Track one learning per asset,"Track one learning per asset. Give every post one learning goal. Save this step for your next recording.
+
+See the link in our profile: https://incubrix.com/?utm_source=instagram&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G09G
+
+#CreatorWorkflow #ContentCreation #ContentRepurposing",See the link in our profile,https://incubrix.com/?utm_source=instagram&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G09G,content/G09G.png,sources/G09G.json,input/creator_workflow.md,"Python, Pillow, FFmpeg; Codex-assisted source writing",Yes,No,2026-12-25T15:00:00Z,,,,,Ready,saves and profile visits; 0s; 4:5; original code-drawn visual; no voice/music; no unverified product claim. Set Instagram bio to this UTM for the slot.,UNIQUE,COMPLETE
+G09T,LinkedIn,Text post,Measurement and iteration,Track one learning per asset,"Track one learning per asset  Give every post one learning goal.  For a short, inspect early retention; for a checklist, inspect saves; for a text post, inspect qualified comments or link clicks.  What would you change in your own workflow?
+
+Explore IncuBrix's creator studio: https://incubrix.com/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G09T
+
+#CreatorWorkflow #ContentCreation #ContentRepurposing",Explore IncuBrix's creator studio,https://incubrix.com/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G09T,content/G09T.txt,sources/G09T.md,input/creator_workflow.md,"Python, Pillow, FFmpeg; Codex-assisted source writing",Yes,No,2026-12-26T15:00:00Z,,,,,Ready,qualified comments and link clicks; 0s; text; original code-drawn visual; no voice/music; no unverified product claim.,UNIQUE,COMPLETE
+G10V,Instagram,Short video,Measurement and iteration,Refresh the next recording,"Refresh the next recording. At the end of the week, choose the question that got the most useful comments or clicks and make the next long recording answer it more deeply. This closes the loop between audience questions, recording, editing and distribution. Which part would you try first?
+
+See the link in our profile: https://incubrix.com/?utm_source=instagram&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G10V
+
+#CreatorWorkflow #ContentCreation #ContentRepurposing",See the link in our profile,https://incubrix.com/?utm_source=instagram&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G10V,content/G10V.mp4,sources/G10V.json,input/creator_workflow.md,"Python, Pillow, FFmpeg; Codex-assisted source writing",Yes,No,2026-12-27T15:00:00Z,,,,,Ready,3-second hold rate and profile visits; 12s; 9:16; original code-drawn visual; no voice/music; no unverified product claim. Set Instagram bio to this UTM for the slot.,UNIQUE,COMPLETE
+G10G,LinkedIn,Graphic,Measurement and iteration,Refresh the next recording,"Refresh the next recording. At the end of the week, choose the question that got the most useful comments or clicks and make the next long recording answer it more deeply. Save this step for your next recording.
+
+Explore IncuBrix's creator studio: https://incubrix.com/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G10G
+
+#CreatorWorkflow #ContentCreation #ContentRepurposing",Explore IncuBrix's creator studio,https://incubrix.com/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G10G,content/G10G.png,sources/G10G.json,input/creator_workflow.md,"Python, Pillow, FFmpeg; Codex-assisted source writing",Yes,No,2026-12-28T15:00:00Z,,,,,Ready,qualified comments and link clicks; 0s; 1:1; original code-drawn visual; no voice/music; no unverified product claim.,UNIQUE,COMPLETE
+G10T,LinkedIn,Text post,Measurement and iteration,Refresh the next recording,"Refresh the next recording  At the end of the week, choose the question that got the most useful comments or clicks and make the next long recording answer it more deeply.  This closes the loop between audience questions, recording, editing and distribution.  What would you change in your own workflow?
+
+Explore IncuBrix's creator studio: https://incubrix.com/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G10T
+
+#CreatorWorkflow #ContentCreation #ContentRepurposing",Explore IncuBrix's creator studio,https://incubrix.com/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=creator_workflow_30d&utm_content=G10T,content/G10T.txt,sources/G10T.md,input/creator_workflow.md,"Python, Pillow, FFmpeg; Codex-assisted source writing",Yes,No,2026-12-29T15:00:00Z,,,,,Ready,qualified comments and link clicks; 0s; text; original code-drawn visual; no voice/music; no unverified product claim.,UNIQUE,COMPLETE

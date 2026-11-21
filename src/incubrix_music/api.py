@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, Header, Request
-from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response, StreamingResponse
 from pydantic import BaseModel, Field
 
 from .engine import generate_music, regenerate_stem
@@ -96,6 +96,11 @@ class ErrorEnvelope(BaseModel):
 
 app = FastAPI(title="IncuBrix Candidate Music Engine", version="0.1.0")
 app.openapi_version = "3.1.0"
+
+
+@app.get("/", include_in_schema=False)
+def index():
+    return RedirectResponse("/music/")
 
 
 @app.middleware("http")

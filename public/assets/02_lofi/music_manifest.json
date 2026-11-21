@@ -1,0 +1,109 @@
+{
+  "engine": "IncuBrix candidate original symbolic composer v0.1.0",
+  "prompt": "Lo-fi chill study beat with soft keys and relaxed swing",
+  "style": "lofi",
+  "seed": 1002,
+  "duration_s": 18.0,
+  "sample_rate": 48000,
+  "target_lufs": -16.0,
+  "channels": 1,
+  "tempo_bpm": 80.0,
+  "key": "F major",
+  "sections": [
+    {
+      "requested_start_s": 0.0,
+      "start_s": 0.0,
+      "mood": "Lo-fi chill study beat with soft keys and relaxed swing"
+    }
+  ],
+  "beat_times_s": [
+    0.0,
+    0.75,
+    1.5,
+    2.25,
+    3.0,
+    3.75,
+    4.5,
+    5.25,
+    6.0,
+    6.75,
+    7.5,
+    8.25,
+    9.0,
+    9.75,
+    10.5,
+    11.25,
+    12.0,
+    12.75,
+    13.5,
+    14.25,
+    15.0,
+    15.75,
+    16.5,
+    17.25
+  ],
+  "bar_times_s": [
+    0.0,
+    3.0,
+    6.0,
+    9.0,
+    12.0,
+    15.0
+  ],
+  "stems": [
+    {
+      "name": "drums",
+      "file": "stems/drums.wav",
+      "gain": 1.0,
+      "production": "Original note events and sample-free synthesis"
+    },
+    {
+      "name": "bass",
+      "file": "stems/bass.wav",
+      "gain": 1.0,
+      "production": "Original note events and sample-free synthesis"
+    },
+    {
+      "name": "harmony",
+      "file": "stems/harmony.wav",
+      "gain": 1.0,
+      "production": "Original note events and sample-free synthesis"
+    },
+    {
+      "name": "melody",
+      "file": "stems/melody.wav",
+      "gain": 1.0,
+      "production": "Original note events and sample-free synthesis"
+    }
+  ],
+  "mix": "mix.wav",
+  "mix_mp3": "mix.mp3",
+  "ducking": null,
+  "mastering": {
+    "integrated_lufs": -16.01,
+    "true_peak_dbtp": -1.17,
+    "mastering_drive": 1.5,
+    "gain_db": -1.7200000000000006
+  },
+  "loopable": false,
+  "providers": [
+    {
+      "name": "local symbolic composer",
+      "version": "0.1.0",
+      "cost_inr": 0
+    }
+  ],
+  "rights": {
+    "samples_used": false,
+    "preexisting_music_used": false,
+    "commercial_use": true,
+    "ai_generated": true,
+    "generation_method": "Original symbolic composition and code-generated waveforms; no neural music model"
+  },
+  "cost_estimate_inr": 0,
+  "cost_basis": "No paid API or media cost; local electricity and hardware depreciation were not measured.",
+  "render_seconds": 1.672,
+  "warnings": [
+    "Tempo adjusted so the ending lands on a bar line."
+  ]
+}
