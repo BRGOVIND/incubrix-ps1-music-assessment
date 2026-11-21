@@ -64,4 +64,6 @@ The batch command writes every request, response, final file and failure in its 
 
 See `REPORT.md` for measured results and trade-offs, `SOURCES.md` for licensing, and `AI_USE.md` for development assistance disclosure.
 
+`LISTENING_PROTOCOL.md` is a pending human listening checklist for the ten Core prompts, sections, endings and loop. It is not a completed listening result and does not change the workbook's conservative must-have marks.
+
 The full audio test pack is in the private repository's [evidence release](https://github.com/BRGOVIND/incubrix-ps1-music-assessment/releases/tag/evidence-v1): `core_pack.tar.gz` (ten prompts) and `hard_cases.tar.gz` (eight cases, including expected failures). Each case has its input and manifest/result. The release requires repository reviewer access.
