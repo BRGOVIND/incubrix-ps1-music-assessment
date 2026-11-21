@@ -11,6 +11,7 @@ import hashlib
 import json
 import math
 import re
+import shutil
 import subprocess
 import tempfile
 import time
@@ -22,6 +23,14 @@ import numpy as np
 
 SAMPLE_RATE = 48_000
 STEM_NAMES = ("drums", "bass", "harmony", "melody")
+
+
+def _ffmpeg() -> str:
+    installed = shutil.which("ffmpeg")
+    if installed:
+        return installed
+    import imageio_ffmpeg
+    return imageio_ffmpeg.get_ffmpeg_exe()
 MAJOR = (0, 2, 4, 5, 7, 9, 11)
 MINOR = (0, 2, 3, 5, 7, 8, 10)
 
@@ -144,14 +153,14 @@ def _style_at(sections: list[dict[str, Any]], t: float) -> Style:
 
 
 def _write_wav(path: Path, samples: np.ndarray) -> None:
-    command = ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-f", "f32le", "-ar", str(SAMPLE_RATE), "-ac", "1", "-i", "pipe:0", "-c:a", "pcm_s24le", str(path)]
+    command = [_ffmpeg(), "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-f", "f32le", "-ar", str(SAMPLE_RATE), "-ac", "1", "-i", "pipe:0", "-c:a", "pcm_s24le", str(path)]
     result = subprocess.run(command, input=np.asarray(samples, dtype="<f4").tobytes(), capture_output=True)
     if result.returncode:
         raise RuntimeError(result.stderr.decode(errors="replace"))
 
 
 def _read_wav(path: Path) -> np.ndarray:
-    command = ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-i", str(path), "-f", "f32le", "-ar", str(SAMPLE_RATE), "-ac", "1", "pipe:1"]
+    command = [_ffmpeg(), "-nostdin", "-hide_banner", "-loglevel", "error", "-i", str(path), "-f", "f32le", "-ar", str(SAMPLE_RATE), "-ac", "1", "pipe:1"]
     result = subprocess.run(command, capture_output=True)
     if result.returncode:
         raise RuntimeError(result.stderr.decode(errors="replace"))
@@ -159,7 +168,7 @@ def _read_wav(path: Path) -> np.ndarray:
 
 
 def _loudness(samples: np.ndarray) -> tuple[float, float]:
-    command = ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "info", "-f", "f32le", "-ar", str(SAMPLE_RATE), "-ac", "1", "-i", "pipe:0", "-af", "loudnorm=I=-16:TP=-1:LRA=11:print_format=json", "-f", "null", "-"]
+    command = [_ffmpeg(), "-nostdin", "-hide_banner", "-loglevel", "info", "-f", "f32le", "-ar", str(SAMPLE_RATE), "-ac", "1", "-i", "pipe:0", "-af", "loudnorm=I=-16:TP=-1:LRA=11:print_format=json", "-f", "null", "-"]
     result = subprocess.run(command, input=np.asarray(samples, dtype="<f4").tobytes(), capture_output=True)
     if result.returncode:
         raise RuntimeError(result.stderr.decode(errors="replace"))
@@ -197,7 +206,7 @@ def _master(stems: dict[str, np.ndarray], target_lufs: float) -> tuple[dict[str,
 
 
 def _load_narration(source: str, duration: float) -> np.ndarray:
-    command = ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-i", source, "-t", str(duration), "-f", "f32le", "-ar", str(SAMPLE_RATE), "-ac", "1", "pipe:1"]
+    command = [_ffmpeg(), "-nostdin", "-hide_banner", "-loglevel", "error", "-i", source, "-t", str(duration), "-f", "f32le", "-ar", str(SAMPLE_RATE), "-ac", "1", "pipe:1"]
     result = subprocess.run(command, capture_output=True, timeout=120)
     if result.returncode:
         raise ValueError("Cannot decode narration_url")
@@ -342,7 +351,7 @@ def generate_music(request: dict[str, Any], output_dir: str | Path) -> dict[str,
     mix = sum(stems.values())
     _write_wav(output / "mix.wav", mix)
     if "mp3" in formats:
-        subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-i", str(output / "mix.wav"), "-codec:a", "libmp3lame", "-qscale:a", "2", str(output / "mix.mp3")], check=True)
+        subprocess.run([_ffmpeg(), "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-i", str(output / "mix.wav"), "-codec:a", "libmp3lame", "-qscale:a", "2", str(output / "mix.mp3")], check=True)
     ducking = None
     if request.get("narration_url"):
         narration = _load_narration(str(request["narration_url"]), duration)
@@ -419,7 +428,7 @@ def regenerate_stem(output_dir: str | Path, stem_name: str, variant_seed: int) -
     mix = others + _read_wav(output / "stems" / f"{stem_name}.wav")
     _write_wav(output / "mix.wav", mix)
     if manifest.get("mix_mp3"):
-        subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-i", str(output / "mix.wav"), "-codec:a", "libmp3lame", "-qscale:a", "2", str(output / "mix.mp3")], check=True)
+        subprocess.run([_ffmpeg(), "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-i", str(output / "mix.wav"), "-codec:a", "libmp3lame", "-qscale:a", "2", str(output / "mix.mp3")], check=True)
     curve_file = output / "duck_curve.f32"
     if curve_file.exists():
         curve = np.frombuffer(curve_file.read_bytes(), dtype="<f4")

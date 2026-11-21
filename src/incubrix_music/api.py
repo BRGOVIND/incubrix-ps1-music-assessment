@@ -26,7 +26,7 @@ from pydantic import BaseModel, Field
 from .engine import generate_music, regenerate_stem
 
 
-DATA_DIR = Path(os.getenv("INCUBRIX_DATA_DIR", "./data")).resolve()
+DATA_DIR = Path(os.getenv("INCUBRIX_DATA_DIR", "/tmp/incubrix-music" if os.getenv("VERCEL") else "./data")).resolve()
 DB_PATH = DATA_DIR / "jobs.sqlite3"
 STORAGE_BACKEND = os.getenv("STORAGE_BACKEND", "local")
 S3_BUCKET = os.getenv("S3_BUCKET", "incubrix-music")
@@ -348,7 +348,10 @@ async def create_job(request: Request, idempotency_key: str | None = Header(defa
                 return JSONResponse(status_code=202, content=_job_response(existing, request))
             job_id = uuid.uuid4().hex
             db.execute("INSERT INTO jobs (id,idempotency_key,request_hash,request_json,status,progress,correlation_id,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?)", (job_id, idempotency_key, request_hash, request_json, "queued", 0, request.headers.get("X-Correlation-Id"), now, now))
-    POOL.submit(_run_job, job_id)
+    if os.getenv("VERCEL"):
+        _run_job(job_id)
+    else:
+        POOL.submit(_run_job, job_id)
     logger.info("Job queued", extra={"job_id": job_id, "correlation_id": request.headers.get("X-Correlation-Id")})
     with _connect() as db:
         row = db.execute("SELECT * FROM jobs WHERE id=?", (job_id,)).fetchone()
@@ -378,7 +381,10 @@ async def regenerate_job(job_id: str, stem_name: str, body: RegenerateRequest, r
                 return JSONResponse(status_code=202, content=_job_response(existing, request))
             new_id = uuid.uuid4().hex
             db.execute("INSERT INTO jobs (id,idempotency_key,request_hash,request_json,status,progress,correlation_id,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?)", (new_id, idempotency_key, request_hash, request_json, "queued", 0, request.headers.get("X-Correlation-Id"), now, now))
-    POOL.submit(_run_job, new_id)
+    if os.getenv("VERCEL"):
+        _run_job(new_id)
+    else:
+        POOL.submit(_run_job, new_id)
     with _connect() as db:
         row = db.execute("SELECT * FROM jobs WHERE id=?", (new_id,)).fetchone()
     return JSONResponse(status_code=202, content=_job_response(row, request))
