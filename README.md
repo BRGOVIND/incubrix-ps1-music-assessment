@@ -20,7 +20,7 @@ The planner chooses tempo, scale, instrumentation, and note patterns from the pr
 4. Run unit, integration and a real S3 end-to-end test with `docker compose exec -T -e E2E_URL=http://127.0.0.1:8000 api python -m pytest -q`.
 5. Run the batch client with `python scripts/batch_runner.py examples/request_optimistic.json outputs/batch --base-url http://localhost:8000`.
 
-The local browser demonstration can be started with `python demo_server.py` and opened at `http://127.0.0.1:8766/`. Its buttons call the actual API and Compose test command. The unedited 23-second capture is `submission/ps1_technical_demo.mp4`.
+The candidate music studio at `/music/` includes a fresh-input form for prompt, duration, section plan and loop request. It calls the actual job API and shows newly generated mix, stems and manifest links. The current Vercel deployment is access-protected, and its temporary local storage cannot guarantee durable links across function instances; it is not yet a review-period live demo. The local browser demonstration can be started with `python demo_server.py` and opened at `http://127.0.0.1:8766/`. Its buttons call the actual API and Compose test command. The unedited 23-second capture is `submission/ps1_technical_demo.mp4`.
 
 The Compose storage service is SeaweedFS, an S3-compatible Apache-licensed object store. Its credentials are clearly dummy values for local testing. Set `S3_ACCESS_KEY` and `S3_SECRET_KEY` privately before exposing any service beyond the computer. All configurable values are listed in `.env.example` and `compose.yaml`.
 
