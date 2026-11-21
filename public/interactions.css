@@ -1,0 +1,13 @@
+/* Staggering, anticipation, easing, origin awareness, feedback and target size. */
+button,.button,nav a,select{min-height:44px;transition:transform 180ms cubic-bezier(.2,.8,.2,1),border-color 180ms,background-color 180ms,box-shadow 180ms}
+button:active,.button:active{transform:scale(.97)}
+.card:hover,.track:hover{transform:translateY(-3px);box-shadow:0 8px 24px #0005}
+.card,.track{animation:studio-enter 360ms both;animation-delay:var(--stagger,0ms)}
+@keyframes studio-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+dialog[open]{animation:studio-dialog 220ms cubic-bezier(.2,.8,.2,1);transform-origin:var(--origin,50% 50%)}
+@keyframes studio-dialog{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+.workbench button:disabled:after{content:'';display:inline-block;width:12px;height:12px;margin-left:10px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:studio-spin 800ms linear infinite}
+@keyframes studio-spin{to{transform:rotate(360deg)}}
+.run-result:not([hidden]){animation:studio-enter 300ms both;border-color:var(--cyan)}
+.copy-caption{margin-top:12px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.card:hover,.track:hover,button:active,.button:active{transform:none}}
