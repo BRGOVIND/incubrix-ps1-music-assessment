@@ -60,7 +60,7 @@ The batch command writes every request, response, final file and failure in its 
 - Output is mono. It meets the sample-rate contract but is not a finished stereo production mix.
 - The instrument voices are original synthetic sounds. A human listening check is needed before claiming that all ten prompts *obviously* match their descriptions.
 - Local electricity and hardware depreciation have not been measured; external API/media spend is zero.
-- A permanent zero-cost live deployment is not yet established. The Docker Compose environment is the reference run.
+- Public live generation works, but review-period persistence has not been established. The Docker Compose environment remains the durable reference run.
 
 See `REPORT.md` for measured results and trade-offs, `SOURCES.md` for licensing, and `AI_USE.md` for development assistance disclosure.
 
