@@ -1,2 +1,2 @@
 [tool.vercel]
-entrypoint = "src.incubrix_music.api:app"
+entrypoint = "app:app"
