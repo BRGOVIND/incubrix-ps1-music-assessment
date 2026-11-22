@@ -1,0 +1,18 @@
+{
+  "url": "https://incubrix-audiora.vercel.app/music/",
+  "at_utc": "2026-11-22T13:02:24.698579+00:00",
+  "prompt": "Warm cinematic opening, then hopeful acoustic finish",
+  "duration_s": 6,
+  "create_http": 202,
+  "status": "succeeded",
+  "file_count": 7,
+  "download_http": {
+    "mix.mp3": 200,
+    "music_manifest.json": 200,
+    "mix.wav": 200,
+    "stems/bass.wav": 200,
+    "stems/melody.wav": 200,
+    "stems/drums.wav": 200,
+    "stems/harmony.wav": 200
+  }
+}
