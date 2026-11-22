@@ -86,6 +86,7 @@ def run(row: dict[str, Any]) -> dict[str, Any]:
                 if path.is_file():
                     name = path.relative_to(folder).as_posix()
                     _write(f"audio/{job_id}/{name}", path.read_bytes(),
+                           overwrite=True,
                            content_type=mimetypes.guess_type(name)[0] or "application/octet-stream")
                     files.append(name)
         row = {**row, "status": "succeeded", "progress": 100,
