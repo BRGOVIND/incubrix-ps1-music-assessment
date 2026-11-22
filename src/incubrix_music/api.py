@@ -29,6 +29,7 @@ from .engine import generate_music, regenerate_stem
 DATA_DIR = Path(os.getenv("INCUBRIX_DATA_DIR", "/tmp/incubrix-music" if os.getenv("VERCEL") else "./data")).resolve()
 DB_PATH = DATA_DIR / "jobs.sqlite3"
 STORAGE_BACKEND = os.getenv("STORAGE_BACKEND", "local")
+BLOB_JOBS = bool(os.getenv("VERCEL") and os.getenv("BLOB_STORE_ID"))
 S3_BUCKET = os.getenv("S3_BUCKET", "incubrix-music")
 POOL = ThreadPoolExecutor(max_workers=int(os.getenv("WORKER_CONCURRENCY", "2")))
 WRITE_LOCK = threading.Lock()
@@ -182,6 +183,8 @@ async def unhandled_exception(request: Request, exc: Exception):
 
 @app.on_event("startup")
 def startup() -> None:
+    if BLOB_JOBS:
+        return
     _init_db()
     for attempt in range(30):
         try:
@@ -206,6 +209,10 @@ def health():
 @app.get("/ready")
 def ready():
     try:
+        if BLOB_JOBS:
+            from .blob_jobs import _read
+            _read("health/check.json")
+            return {"status": "ready", "storage": "vercel-blob"}
         with _connect() as db:
             db.execute("SELECT 1").fetchone()
         _storage_ready()
@@ -327,10 +334,14 @@ async def create_job(request: Request, idempotency_key: str | None = Header(defa
                 if len(content) > int(os.getenv("MAX_UPLOAD_BYTES", "104857600")):
                     return _error("UPLOAD_TOO_LARGE", "Narration file exceeds the configured size limit", 413)
                 digest = hashlib.sha256(content).hexdigest()
-                destination = DATA_DIR / "uploads" / f"{digest}.audio"
-                destination.parent.mkdir(parents=True, exist_ok=True)
-                destination.write_bytes(content)
-                payload["narration_url"] = str(destination)
+                if BLOB_JOBS:
+                    from .blob_jobs import store_narration
+                    payload["narration_url"] = store_narration(digest, content)
+                else:
+                    destination = DATA_DIR / "uploads" / f"{digest}.audio"
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    destination.write_bytes(content)
+                    payload["narration_url"] = str(destination)
         else:
             payload = await request.json()
         parsed = MusicRequest.model_validate(payload)
@@ -338,6 +349,18 @@ async def create_job(request: Request, idempotency_key: str | None = Header(defa
         return _error("INVALID_REQUEST", str(exc), 422)
     request_json = parsed.model_dump_json(exclude_none=True)
     request_hash = hashlib.sha256(request_json.encode()).hexdigest()
+    if BLOB_JOBS:
+        from .blob_jobs import reserve, run
+        try:
+            row, created = reserve(idempotency_key, request_json, request.headers.get("X-Correlation-Id"))
+            if row["request_hash"] != request_hash:
+                return _error("IDEMPOTENCY_CONFLICT", "The key was already used for a different request", 409)
+            if created or row["status"] == "queued":
+                row = run(row)
+            return JSONResponse(status_code=202, content=_job_response(row, request))
+        except Exception:
+            logger.exception("Persistent job storage failed")
+            return _error("STORAGE_UNAVAILABLE", "Persistent storage is unavailable", 503, retryable=True)
     now = datetime.now(timezone.utc).isoformat()
     with WRITE_LOCK:
         with _connect() as db:
@@ -364,6 +387,19 @@ async def regenerate_job(job_id: str, stem_name: str, body: RegenerateRequest, r
         return _error("IDEMPOTENCY_KEY_REQUIRED", "Idempotency-Key header is required", 400)
     if stem_name not in ("drums", "bass", "harmony", "melody"):
         return _error("INVALID_STEM", "Unknown instrument stem", 400)
+    if BLOB_JOBS:
+        from .blob_jobs import record, reserve, run
+        parent = record(job_id)
+        if not parent or parent["status"] != "succeeded":
+            return _error("JOB_NOT_FOUND", "Parent result is not available", 404)
+        payload = {"_operation": "regenerate", "parent_job_id": job_id, "stem": stem_name, "seed": body.seed}
+        request_json = json.dumps(payload, sort_keys=True)
+        row, created = reserve(idempotency_key, request_json, request.headers.get("X-Correlation-Id"))
+        if row["request_hash"] != hashlib.sha256(request_json.encode()).hexdigest():
+            return _error("IDEMPOTENCY_CONFLICT", "The key was already used for a different request", 409)
+        if created or row["status"] == "queued":
+            row = run(row)
+        return JSONResponse(status_code=202, content=_job_response(row, request))
     with _connect() as db:
         parent = db.execute("SELECT id,status FROM jobs WHERE id=?", (job_id,)).fetchone()
     if parent is None or parent["status"] != "succeeded":
@@ -392,6 +428,12 @@ async def regenerate_job(job_id: str, stem_name: str, body: RegenerateRequest, r
 
 @app.get("/api/v1/jobs/{job_id}", response_model=JobResponse, responses={404: {"model": ErrorEnvelope}})
 def get_job(job_id: str, request: Request):
+    if BLOB_JOBS:
+        from .blob_jobs import record
+        row = record(job_id)
+        if row is None:
+            return _error("JOB_NOT_FOUND", "No job has this ID", 404)
+        return _job_response(row, request)
     with _connect() as db:
         row = db.execute("SELECT * FROM jobs WHERE id=?", (job_id,)).fetchone()
     if row is None:
@@ -403,13 +445,19 @@ def get_job(job_id: str, request: Request):
 def get_file(job_id: str, file_path: str):
     if ".." in Path(file_path).parts or file_path.startswith("/"):
         return _error("INVALID_FILE_PATH", "Invalid result path", 400)
-    with _connect() as db:
-        row = db.execute("SELECT status,result_json FROM jobs WHERE id=?", (job_id,)).fetchone()
+    if BLOB_JOBS:
+        from .blob_jobs import file_chunks, record
+        row = record(job_id)
+    else:
+        with _connect() as db:
+            row = db.execute("SELECT status,result_json FROM jobs WHERE id=?", (job_id,)).fetchone()
     if row is None or row["status"] != "succeeded":
         return _error("FILE_NOT_FOUND", "Result is not available", 404)
     files = json.loads(row["result_json"])["files"]
     if file_path not in files:
         return _error("FILE_NOT_FOUND", "Result file is not available", 404)
+    if BLOB_JOBS:
+        return StreamingResponse(file_chunks(job_id, file_path), media_type=__import__("mimetypes").guess_type(file_path)[0] or "application/octet-stream")
     if STORAGE_BACKEND == "local":
         return FileResponse(DATA_DIR / "objects" / job_id / file_path)
     response = _s3_client().get_object(Bucket=S3_BUCKET, Key=f"{job_id}/{file_path}")
