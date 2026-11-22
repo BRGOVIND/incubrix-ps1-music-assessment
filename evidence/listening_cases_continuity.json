@@ -1,0 +1,48 @@
+[
+  {
+    "case": "calm_to_uplifting",
+    "duration_s": 12.0,
+    "last_sample": 0.0,
+    "first_sample": 0.0,
+    "max_sample_jump": 0.883552,
+    "p99999_sample_jump": 0.782052,
+    "section_jumps": [
+      {
+        "time_s": 6.0,
+        "sample_jump": 0.01017
+      }
+    ],
+    "silent_interior_100ms_frames": 0,
+    "ending_200ms_rms": 0.016849,
+    "measured_continuity_pass": true
+  },
+  {
+    "case": "loop_join",
+    "duration_s": 8.0,
+    "last_sample": 0.0,
+    "first_sample": 0.0,
+    "max_sample_jump": 0.665549,
+    "p99999_sample_jump": 0.616804,
+    "section_jumps": [],
+    "silent_interior_100ms_frames": 0,
+    "ending_200ms_rms": 0.056507,
+    "measured_continuity_pass": true
+  },
+  {
+    "case": "tense_to_playful",
+    "duration_s": 12.0,
+    "last_sample": 0.0,
+    "first_sample": 0.0,
+    "max_sample_jump": 0.951674,
+    "p99999_sample_jump": 0.878695,
+    "section_jumps": [
+      {
+        "time_s": 6.0,
+        "sample_jump": 0.003529
+      }
+    ],
+    "silent_interior_100ms_frames": 0,
+    "ending_200ms_rms": 0.02143,
+    "measured_continuity_pass": true
+  }
+]

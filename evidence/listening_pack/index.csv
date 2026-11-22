@@ -1,0 +1,14 @@
+clip,source,start_s,length_s,purpose
+01_cinematic_ending.mp3,outputs\core_pack\01_cinematic\mix.wav,7.0,3.0,Listen for deliberate ending and no cut
+02_lofi_ending.mp3,outputs\core_pack\02_lofi\mix.wav,15.0,3.0,Listen for deliberate ending and no cut
+03_corporate_ending.mp3,outputs\core_pack\03_corporate\mix.wav,21.0,3.0,Listen for deliberate ending and no cut
+04_electronic_ending.mp3,outputs\core_pack\04_electronic\mix.wav,32.0,3.0,Listen for deliberate ending and no cut
+05_acoustic_ending.mp3,outputs\core_pack\05_acoustic\mix.wav,42.0,3.0,Listen for deliberate ending and no cut
+06_tense_ending.mp3,outputs\core_pack\06_tense\mix.wav,57.0,3.0,Listen for deliberate ending and no cut
+07_playful_ending.mp3,outputs\core_pack\07_playful\mix.wav,72.0,3.0,Listen for deliberate ending and no cut
+08_calm_ending.mp3,outputs\core_pack\08_calm\mix.wav,87.0,3.0,Listen for deliberate ending and no cut
+09_jazz_ending.mp3,outputs\core_pack\09_jazz\mix.wav,117.0,3.0,Listen for deliberate ending and no cut
+10_rock_ending.mp3,outputs\core_pack\10_rock\mix.wav,177.0,3.0,Listen for deliberate ending and no cut
+calm_to_uplifting.mp3,outputs\listening_cases\calm_to_uplifting\mix.wav,4.0,4.0,Listen across section change
+tense_to_playful.mp3,outputs\listening_cases\tense_to_playful\mix.wav,4.0,4.0,Listen across section change
+loop_join.mp3,outputs\listening_cases\loop_join\mix.wav,0.0,8.0,Repeat three times to judge loop join

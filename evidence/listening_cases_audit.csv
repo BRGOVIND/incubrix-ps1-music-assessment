@@ -1,0 +1,4 @@
+case,sample_rate,actual_duration_s,duration_error_s,integrated_lufs,true_peak_dbtp,stem_count,audible_stem_count,stem_sum_error_dbfs,clipped_samples,last_sample_amplitude,pass_measured_checks
+calm_to_uplifting,48000,12.0,0.0,-16.01,-1.69,4,4,-136.6,0,0.0,True
+loop_join,48000,8.0,0.0,-16.0,-2.02,4,4,-137.13,0,0.0,True
+tense_to_playful,48000,12.0,0.0,-16.0,-1.33,4,4,-136.41,0,0.0,True
