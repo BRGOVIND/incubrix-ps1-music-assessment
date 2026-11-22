@@ -1,0 +1,17 @@
+{
+  "tested_at": "2026-11-22",
+  "public_base_url": "https://incubrix-audiora.vercel.app",
+  "storage": "private Vercel Blob on Hobby plan",
+  "fresh_job_id": "df6bd22e06950a14b00b1499f8f1aab2",
+  "fresh_post_status": 202,
+  "fresh_job_status": "succeeded",
+  "separate_status_request": 200,
+  "mix_mp3_download_status": 200,
+  "mix_mp3_size_bytes": 56780,
+  "idempotent_retry_same_job_id": true,
+  "job_and_mp3_available_after_followup_deployment": true,
+  "stem_regeneration_status": 202,
+  "regeneration_result_status": "succeeded",
+  "regeneration_file_count": 7,
+  "remaining_integration_gap": "Vercel completes generation in POST rather than a separate background worker"
+}
