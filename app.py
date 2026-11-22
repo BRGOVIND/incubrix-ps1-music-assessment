@@ -34,3 +34,10 @@ async def not_found_page(request, exc):
     if exc.status_code == 404 and not request.url.path.startswith('/api/'):
         return FileResponse(Path(__file__).resolve().parent / 'public' / '404.html', status_code=404)
     return JSONResponse({"detail": exc.detail}, status_code=exc.status_code)
+
+
+@app.get('/{missing_path:path}', include_in_schema=False)
+def missing_page(missing_path: str):
+    if missing_path.startswith('api/'):
+        return JSONResponse({"detail": "Not Found"}, status_code=404)
+    return FileResponse(Path(__file__).resolve().parent / 'public' / '404.html', status_code=404)
