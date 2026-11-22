@@ -1,0 +1,122 @@
+[
+  {
+    "case": "01_cinematic",
+    "duration_s": 10.0,
+    "last_sample": 0.0,
+    "first_sample": 0.0,
+    "max_sample_jump": 0.91708,
+    "p99999_sample_jump": 0.777505,
+    "section_jumps": [],
+    "silent_interior_100ms_frames": 0,
+    "ending_200ms_rms": 0.015896,
+    "measured_continuity_pass": true
+  },
+  {
+    "case": "02_lofi",
+    "duration_s": 18.0,
+    "last_sample": 0.0,
+    "first_sample": 0.0,
+    "max_sample_jump": 1.03965,
+    "p99999_sample_jump": 0.891004,
+    "section_jumps": [],
+    "silent_interior_100ms_frames": 0,
+    "ending_200ms_rms": 0.010561,
+    "measured_continuity_pass": true
+  },
+  {
+    "case": "03_corporate",
+    "duration_s": 24.0,
+    "last_sample": 0.0,
+    "first_sample": 0.0,
+    "max_sample_jump": 0.895145,
+    "p99999_sample_jump": 0.739762,
+    "section_jumps": [],
+    "silent_interior_100ms_frames": 0,
+    "ending_200ms_rms": 0.019455,
+    "measured_continuity_pass": true
+  },
+  {
+    "case": "04_electronic",
+    "duration_s": 35.0,
+    "last_sample": 0.0,
+    "first_sample": 0.0,
+    "max_sample_jump": 0.875589,
+    "p99999_sample_jump": 0.745814,
+    "section_jumps": [],
+    "silent_interior_100ms_frames": 0,
+    "ending_200ms_rms": 0.019581,
+    "measured_continuity_pass": true
+  },
+  {
+    "case": "05_acoustic",
+    "duration_s": 45.0,
+    "last_sample": 0.0,
+    "first_sample": 0.0,
+    "max_sample_jump": 0.734695,
+    "p99999_sample_jump": 0.655114,
+    "section_jumps": [],
+    "silent_interior_100ms_frames": 0,
+    "ending_200ms_rms": 0.020642,
+    "measured_continuity_pass": true
+  },
+  {
+    "case": "06_tense",
+    "duration_s": 60.0,
+    "last_sample": 0.0,
+    "first_sample": 0.0,
+    "max_sample_jump": 0.95906,
+    "p99999_sample_jump": 0.746881,
+    "section_jumps": [],
+    "silent_interior_100ms_frames": 0,
+    "ending_200ms_rms": 0.019642,
+    "measured_continuity_pass": true
+  },
+  {
+    "case": "07_playful",
+    "duration_s": 75.0,
+    "last_sample": 0.0,
+    "first_sample": 0.0,
+    "max_sample_jump": 1.156804,
+    "p99999_sample_jump": 0.861099,
+    "section_jumps": [],
+    "silent_interior_100ms_frames": 0,
+    "ending_200ms_rms": 0.022383,
+    "measured_continuity_pass": true
+  },
+  {
+    "case": "08_calm",
+    "duration_s": 90.0,
+    "last_sample": 0.0,
+    "first_sample": 0.0,
+    "max_sample_jump": 0.072175,
+    "p99999_sample_jump": 0.067061,
+    "section_jumps": [],
+    "silent_interior_100ms_frames": 0,
+    "ending_200ms_rms": 0.013598,
+    "measured_continuity_pass": true
+  },
+  {
+    "case": "09_jazz",
+    "duration_s": 120.0,
+    "last_sample": 0.0,
+    "first_sample": 0.0,
+    "max_sample_jump": 1.045689,
+    "p99999_sample_jump": 0.832559,
+    "section_jumps": [],
+    "silent_interior_100ms_frames": 0,
+    "ending_200ms_rms": 0.021407,
+    "measured_continuity_pass": true
+  },
+  {
+    "case": "10_rock",
+    "duration_s": 180.0,
+    "last_sample": 0.0,
+    "first_sample": 0.0,
+    "max_sample_jump": 0.963671,
+    "p99999_sample_jump": 0.802843,
+    "section_jumps": [],
+    "silent_interior_100ms_frames": 0,
+    "ending_200ms_rms": 0.021938,
+    "measured_continuity_pass": true
+  }
+]

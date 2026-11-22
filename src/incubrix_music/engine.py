@@ -78,7 +78,8 @@ def _envelope(length: int, duration_s: float, patch: str) -> np.ndarray:
         decay = {"pluck": 5.5, "keys": 3.0, "bell": 2.4}[patch]
         env = np.exp(-decay * t / max(duration_s, 0.12))
         attack = np.minimum(1.0, t / 0.006)
-        return (env * attack).astype(np.float32)
+        release = np.minimum(1.0, (duration_s - t) / 0.025)
+        return (env * attack * np.maximum(0.0, release)).astype(np.float32)
     attack_s = 0.16 if patch in ("pad", "strings") else 0.015
     release_s = min(0.28, duration_s * 0.25)
     attack = np.minimum(1.0, t / attack_s)
@@ -129,7 +130,9 @@ def _drum(kind: str, rng: np.random.Generator) -> np.ndarray:
         noise = rng.standard_normal(len(t)).astype(np.float32)
         high = noise - np.convolve(noise, np.ones(20) / 20, mode="same")
         signal = high * np.exp(-55 * t) * 0.23
-    return signal.astype(np.float32)
+    attack = np.minimum(1.0, t / 0.002)
+    release = np.minimum(1.0, (duration - t) / 0.005)
+    return (signal * attack * np.maximum(0.0, release)).astype(np.float32)
 
 
 def _parse_sections(request: dict[str, Any], duration: float) -> list[dict[str, Any]]:
@@ -325,7 +328,7 @@ def generate_music(request: dict[str, Any], output_dir: str | Path) -> dict[str,
             if rng.random() < 0.30:
                 chord = (chord[0], chord[1], chord[2] - 12)
             for pitch in chord:
-                _place(stems["harmony"], _note(pitch + 12, min(beat_s * 3.8, duration - t), section_style.harmony_patch, 0.075 * energy), t)
+                _place(stems["harmony"], _note(pitch + 12, min(beat_s * 4.25, duration - t), section_style.harmony_patch, 0.075 * energy), t)
         if beat_in_bar in (0, 2, 3) and section_style.name != "calm":
             pitch = root + 12 + scale[int(rng.integers(0, len(scale)))]
             _place(stems["melody"], _note(pitch, min(beat_s * (0.55 if beat_in_bar == 3 else 0.85), duration - t), section_style.melody_patch, 0.09 * energy), t)

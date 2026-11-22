@@ -11,3 +11,12 @@ header{border-bottom:1px solid #ffffff20}.brand{letter-spacing:-.5px}.brand i{ba
 .intro{padding-top:55px}.intro h1{font-size:40px;letter-spacing:-.04em}.intro>small{display:none}.feature{background:#162832;border-radius:3px}.featurecopy h2{font-family:StudioScript,serif;font-weight:400;letter-spacing:-.02em}.collage{background:#213e49}.collage:before{display:none}.workbench{background:#132631;border-radius:3px;border-color:#425962}.card{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:24px 5px;min-height:170px}.cards{gap:0 30px;grid-template-columns:repeat(2,1fr)}.card:hover{background:#152b35;box-shadow:none}.card strong{font-size:23px;font-weight:500;letter-spacing:-.025em}.card small{color:var(--dim);text-transform:none;letter-spacing:0}.button,button{position:relative}.button:hover,button:hover{filter:brightness(1.12)}.primary:hover{box-shadow:0 5px 0 #466d65;transform:translateY(-3px)}.primary:active{box-shadow:0 0 0 transparent;transform:translateY(2px)}
 @media(max-width:700px){.editorial-hero{padding:35px 0;min-height:390px}.hero-topline{font-size:10px}.hero-wordmark{font-size:100px;margin-top:38px}.ink-line{width:85%;height:30px;margin-top:-8px}.hero-bottom{display:block;margin-top:25px}.hero-bottom p{font-size:19px;max-width:310px}.hero-cta{margin-top:25px;width:100%}.cards{grid-template-columns:1fr}.intro h1{font-size:34px}}
 @media(prefers-reduced-motion:reduce){.hero-wordmark,.ink-line path{animation:none;filter:none;transform:none;opacity:1}.ink-line path{stroke-dashoffset:0}.hero-cta span{transition:none}}
+
+/* The supplied photographs remain decorative and appear before the long asset list. */
+.collage{background:linear-gradient(90deg,#13283155,#132831bb),url(assets/intro/growth-1.webp) center/cover}
+.collage img{filter:drop-shadow(0 12px 10px #020a21a0)}
+.creator-scenes{margin:28px 0 44px;border-top:0;padding-top:0}
+.creator-scenes-grid figure{min-height:205px}
+.creator-scenes-grid img{filter:saturate(.68) brightness(.76)}
+.creator-scenes-grid figcaption{background:linear-gradient(transparent,#081820ee)}
+@media(max-width:700px){.creator-scenes-grid figure:first-child{min-height:190px}.creator-scenes-grid figure{min-height:140px}}
