@@ -3,9 +3,21 @@ const musicButton = document.getElementById("music-run-button");
 const musicStatus = document.getElementById("music-run-status");
 const musicResult = document.getElementById("music-run-result");
 
+async function readMusicResponse(response) {
+  const text = await response.text();
+  let data;
+  try { data = JSON.parse(text); }
+  catch {
+    const reference = response.headers.get("x-vercel-id");
+    throw new Error(`Music server returned HTTP ${response.status} instead of a result. ${response.status >= 500 ? "The deployment failed while processing this request." : "Check that the music API is available on this address."}${reference ? " Reference: " + reference : ""}`);
+  }
+  if (!response.ok) throw new Error(data.error?.message || `Music server returned HTTP ${response.status}.`);
+  return data;
+}
+
 async function readJob(jobId) {
   const response = await fetch(`/api/v1/jobs/${encodeURIComponent(jobId)}`);
-  const data = await response.json();
+  const data = await readMusicResponse(response);
   if (!response.ok) throw new Error(data.error?.message || "Could not read job status.");
   return data;
 }
@@ -38,7 +50,7 @@ musicForm.addEventListener("submit", async event => {
       headers: {"Content-Type": "application/json", "Idempotency-Key": crypto.randomUUID()},
       body: JSON.stringify(payload)
     });
-    let job = await response.json();
+    let job = await readMusicResponse(response);
     if (!response.ok) throw new Error(job.error?.message || "Music request failed.");
     for (let attempt = 0; job.status === "queued" || job.status === "running"; attempt++) {
       if (attempt >= 90) throw new Error("Job still running. Use its job ID to check status later: " + job.job_id);
