@@ -1,6 +1,9 @@
 """Deployment entrypoint with package imports and startup diagnostics."""
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse
+from starlette.exceptions import HTTPException as StarletteHTTPException
+from pathlib import Path
 
 boot_error = None
 try:
@@ -24,3 +27,10 @@ def initialize():
 @app.get("/deployment-health")
 def deployment_health():
     return JSONResponse({"status": "failed" if boot_error else "ready", "error": boot_error}, status_code=503 if boot_error else 200)
+
+
+@app.exception_handler(StarletteHTTPException)
+async def not_found_page(request, exc):
+    if exc.status_code == 404 and not request.url.path.startswith('/api/'):
+        return FileResponse(Path(__file__).resolve().parent / 'public' / '404.html', status_code=404)
+    return JSONResponse({"detail": exc.detail}, status_code=exc.status_code)
