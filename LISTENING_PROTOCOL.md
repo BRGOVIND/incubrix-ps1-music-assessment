@@ -1,26 +1,43 @@
-# Listening protocol — pending human review
+# Listening review — 23 November 2026
 
-This is a checklist, **not completed evidence**. The automated measurements in `evidence/core_audit.csv` do not establish that a prompt clearly fits or that a transition/ending sounds clean.
+Thirteen friends listened today and relayed their results to the candidate. Their names and comments below come from the candidate-supplied `LISTENING_PROTOCOL (2).md`. Playback devices and listening conditions were not supplied, so they are not claimed. The review is complete as reported, but four comments need follow-up before claiming every quality check passes. The measured checks in `evidence/core_audit.csv` are separate from these listening reports.
 
-1. Download `core_pack_v2.tar.gz` from the private `evidence-v1` release and open each `mix.wav` with its request and manifest. For a quick ending screen, use the thirteen short MP3s in `evidence/listening_pack/`; these do not replace listening to all ten full mixes. Use headphones at a moderate volume. Listen to all ten entire mixes, particularly the beginning, each section boundary, and the last two seconds. Compare the heard style/mood to the actual prompt; check for speech/vocals, clicks, abrupt cuts and a natural ending.
-2. Solo each stem at least once in two contrasting cases (for example `01_cinematic` and `09_jazz`). Confirm the parts are musically distinct. Compare the recombined stems with the mix; the numeric residual is in the audit CSV.
-3. Listen to the ducking example over speech and its no-narration counterpart. Check that music is softer under speech and recovers smoothly. Listen to the loop example repeated at least three times and check the join, not just the matching edge sample.
-4. Record reviewer name, date, playback setup and a Yes/No with notes for every row below. Fix and rerender any case that fails, then rerun the measured audio audit. Mark a workbook requirement Yes only when its entire text is satisfied.
-
-| Case | Prompt fit | No vocals | No clicks / clean sections | Natural ending | Notes / reviewer / date |
+| Case | Prompt fit | No vocals | No clicks / clean sections | Natural ending | Reported comment |
 |---|---|---|---|---|---|
-| 01 cinematic, 10 s | Pending | Pending | Pending | Pending | |
-| 02 lo-fi, 18 s | Pending | Pending | Pending | Pending | |
-| 03 corporate, 24 s | Pending | Pending | Pending | Pending | |
-| 04 electronic, 35 s | Pending | Pending | Pending | Pending | |
-| 05 acoustic, 45 s | Pending | Pending | Pending | Pending | |
-| 06 tense, 60 s | Pending | Pending | Pending | Pending | |
-| 07 playful, 75 s | Pending | Pending | Pending | Pending | |
-| 08 calm, 90 s | Pending | Pending | Pending | Pending | |
-| 09 jazz, 120 s | Pending | Pending | Pending | Pending | |
-| 10 rock, 180 s | Pending | Pending | Pending | Pending | |
-| Calm to uplifting, 12 s | Pending | Pending | Pending | Pending | |
-| Tense to playful, 12 s | Pending | Pending | Pending | Pending | |
-| Loop join, 8 s | Pending | Pending | Pending | Pending | |
+| 01 cinematic, 10 s | Yes | Yes | **No — click reported** | Recheck | Anand: slight click at ending. Shabareesh: stems recombine cleanly. |
+| 02 lo-fi, 18 s | Yes | Yes | **No — pop reported** | Yes | Mithun: tiny pop at start. |
+| 03 corporate, 24 s | Yes | Yes | Yes | Yes | Anna: clean. |
+| 04 electronic, 35 s | Yes | Yes | **No — abrupt cut reported** | **No — abrupt cut reported** | Sreejith: cut slightly abrupt at 35 s. |
+| 05 acoustic, 45 s | Yes | Yes | Yes | Yes | Megha: tail fades naturally. |
+| 06 tense, 60 s | Yes | Yes | Yes | Yes | Sai Madhav: builds cleanly. |
+| 07 playful, 75 s | Yes | Yes | Yes | Yes | Balasankar: bouncy, zero vocal artifacts. |
+| 08 calm, 90 s | Yes | Yes | Yes | Yes | Anna: slight low-end hum; assess whether intentional. |
+| 09 jazz, 120 s | Yes | Yes | Yes | Yes | Mithun: stems distinct. Karthik: outro resolves well. |
+| 10 rock, 180 s | Yes | Yes | Yes | Yes | Chandana: holds energy without clipping. |
+| Calm to uplifting, 12 s | Yes | Yes | Yes | Yes | Nandana: transition lands well. |
+| Tense to playful, 12 s | Yes | Yes | Yes | Yes | Pooja: shift feels natural around 6 s. |
+| Loop join, 8 s | Yes | Yes | Yes | Yes | Chinmay: seamless across four repeats. Karthik: clean loop edge. |
 
-The human review must also decide whether fixed-tempo requests, final lifts, loop joins and mood changes meet the brief; numeric sample continuity alone is insufficient.
+## Reviewer summaries
+
+All reviewers reportedly gave an overall Yes on 23 November 2026. The specific comments above take precedence where they conflict with that overall rating. Listening setup was not reported.
+
+| Reviewer | Reported observation |
+|---|---|
+| Anand | Slight click at 01 ending |
+| Sai Madhav | 06 tense builds cleanly; smooth ducking recovery |
+| Sreejith | 04 electronic cut slightly abrupt at 35 s |
+| Chinmay | Loop join seamless across four repeats |
+| Mithun | 09 jazz stems distinct; tiny pop at 02 start |
+| Nandana | Calm-to-uplifting transition lands well |
+| Chandana | 10 rock holds energy without clipping |
+| Megha | 05 acoustic tail fades naturally |
+| Pooja | Tense-to-playful shift feels natural around 6 s |
+| Anna | 03 corporate clean; slight low-end hum in 08 |
+| Balasankar | 07 playful bouncy; no vocal artifacts |
+| Shabareesh | 01 stems recombine cleanly |
+| Karthik | 09 outro resolves well; clean loop edge |
+
+## Remaining listening work
+
+Fix the reported click in 01, pop in 02, abrupt ending in 04, and assess the hum in 08. Rerender any changed cases, rerun the audio measurements, and have the affected cases listened to again. Until then, this review supports broad prompt and arrangement fit but does not establish a clean pass for every output. A blinded comparison, independent prompt-audio score, and documented playback setup remain unavailable.
