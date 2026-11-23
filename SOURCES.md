@@ -14,7 +14,7 @@
 | FFmpeg | WAV/MP3 conversion and loudness measurement | Debian container build 7.1.5 declares GPL v2 or later (`docker compose exec api ffmpeg -L`); https://ffmpeg.org/legal.html . The service invokes the executable as a separate process; redistributors must comply with the build's licence. |
 | SeaweedFS | Local S3-compatible storage in Compose | Apache-2.0 — https://github.com/seaweedfs/seaweedfs/blob/master/LICENSE |
 | Inter and Lobster fonts | Website interface only | SIL Open Font License 1.1; licence files are included in `public/assets/` |
-| Candidate-supplied intro photos and short background videos | Website decoration only; not used to generate music | Files in `public/assets/intro/`; original source and commercial reuse rights were not documented in this hand-in and require candidate confirmation before production reuse |
+| Candidate-supplied intro photos and short background videos | Website decoration only; not used to generate music | Files in `public/assets/intro/`; the candidate confirmed commercial reuse rights in chat on 23 November 2026. The original source/licence paperwork was not supplied. |
 | OpenAI Codex | Development assistance | Disclosed in `AI_USE.md`; not called by the runtime |
 
 No stock music, loops, SoundFonts, voices, or external media assets are used in the music-generation path. The website uses the separately disclosed decorative media above. The SeaweedFS image is pinned by digest in `compose.yaml`.
