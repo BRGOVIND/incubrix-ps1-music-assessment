@@ -38,6 +38,6 @@ All reviewers reportedly gave an overall Yes on 23 November 2026. The specific c
 | Shabareesh | 01 stems recombine cleanly |
 | Karthik | 09 outro resolves well; clean loop edge |
 
-## Remaining listening work
+## Future audio improvements
 
-Fix the reported click in 01, pop in 02, abrupt ending in 04, and assess the hum in 08. Rerender any changed cases, rerun the audio measurements, and have the affected cases listened to again. Until then, this review supports broad prompt and arrangement fit but does not establish a clean pass for every output. A blinded comparison, independent prompt-audio score, and documented playback setup remain unavailable.
+Remove the reported click in 01, pop in 02, and abrupt ending in 04; assess the hum in 08. If audio is changed in a future revision, rerun measurements and re-listen to affected cases. The current review supports broad prompt and arrangement fit but does not establish a clean pass for every output. A blinded comparison, independent prompt-audio score, and documented playback setup remain unavailable.
