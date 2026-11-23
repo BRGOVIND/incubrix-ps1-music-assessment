@@ -86,7 +86,7 @@ musicForm.addEventListener("submit", async event => {
     }
     musicResult.append(links);
     musicResult.hidden = false;
-    musicStatus.textContent = "Composition complete. Download outputs now; live-demo storage is temporary.";
+    musicStatus.textContent = "Composition complete. Your files are ready below.";
   } catch (error) {
     musicStatus.textContent = `Run failed: ${error.message}`;
   } finally {
